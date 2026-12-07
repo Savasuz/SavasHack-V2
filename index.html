@@ -1,1 +1,401 @@
-<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAVAS HACK</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#0B1426,#000000 65%);color:#eef6ff;font:16px system-ui;min-height:100vh}main{max-width:440px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center}button,select{font:inherit;color:inherit;background:#14243b;border:1px solid #285779;border-radius:12px;padding:12px;cursor:pointer}h1{text-align:center;color:#99FF00;letter-spacing:3px;margin:48px 0 0}p{text-align:center;color:#a8bbd1}.games{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}.game{min-height:140px;background:linear-gradient(145deg,#172e49,#0B1426);display:grid;place-content:center;gap:10px;text-align:center}.game{padding:0 0 12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;font-weight:750;box-shadow:0 8px 24px #0005}.game img{width:100%;height:125px;object-fit:cover;display:block;border-bottom:1px solid #285779}.game:hover{border-color:#99FF00}.primary{background:#99FF00;color:#07111f;font-weight:800;width:100%}dialog{background:#0B1426;color:white;border:1px solid #99FF00;border-radius:20px;max-width:90%;width:360px;padding:24px}dialog::backdrop{background:#000b}small{color:#a8bbd1}.game{border-radius:24px 7px 24px 7px}.primary{border-radius:6px 20px 6px 20px}body{isolation:isolate}header button{padding:5px}</style><div id="snow" style="position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:-1"></div><main><header><button onclick="show('Sozlamalar',labels[lang].settings)"><span id="settingsAnim" style="display:block;width:34px;height:34px">⚙</span></button><small><span id="statusAnim" style="display:inline-block;width:32px;height:32px;vertical-align:middle"></span> OFFLINE</small><select id="language" onchange="translate(this.value)"><option>UZ</option><option>RU</option><option>EN</option></select></header><h1>SAVAS HACK</h1><p>GAME ANALYZER · V2</p><div style="display:flex;justify-content:center;gap:20px"><button onclick="show('INFO',labels[lang].game)" style="padding:4px"><span id="infoAnim" style="display:block;width:36px;height:36px"></span></button><button onclick="show('NEWS',labels[lang].contact);playDemo('christmas-news')" style="padding:4px">✉</button></div><div class="games"><button class="game" onclick="game('Apple')"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/apple.webp" alt="" loading="eager">Apple</button><button class="game" onclick="game('Thimbles')"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/thimbles.webp" alt="" loading="eager">Thimbles</button><button class="game" onclick="game('Kamikaze')"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/kamikaze.webp" alt="" loading="eager">Kamikaze</button><button class="game" onclick="game('Swamp Land')"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/swamp.webp" alt="" loading="eager">Swamp Land</button></div><button id="help" class="primary" onclick="support()">🎧 YORDAM</button></main><dialog id="modal"><h2 id="heading"></h2><p id="message"></p><div id="demoAnim" style="height:120px;display:none"></div><div id="telegram" hidden><div id="telegramAnim" style="height:110px"></div><a class="primary" style="display:block;padding:12px;text-align:center;border-radius:12px;margin:8px 0;text-decoration:none" href="https://t.me/+dNldaicx7Z1lNDhh" target="_blank" rel="noopener">Telegram</a><a class="primary" style="display:block;padding:12px;text-align:center;border-radius:12px;margin:8px 0;text-decoration:none" href="https://t.me/Savasuz" target="_blank" rel="noopener">Admin · @Savasuz</a></div><button class="primary" id="close" onclick="modal.close()">Yopish</button></dialog><script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script><script>const labels={UZ:{help:'YORDAM',close:'Yopish',settings:'Tilni yuqoridagi menyudan tanlang.',contact:'Telegram orqali bog‘laning.',game:'Bu bo‘lim hozircha demo. Tasodifiy o‘yin natijalarini oldindan aniqlab bo‘lmaydi.'},RU:{help:'ПОМОЩЬ',close:'Закрыть',settings:'Выберите язык в верхнем меню.',contact:'Свяжитесь через Telegram.',game:'Демонстрационный раздел. Случайные результаты нельзя предсказать.'},EN:{help:'SUPPORT',close:'Close',settings:'Choose a language in the top menu.',contact:'Contact us on Telegram.',game:'Demo section. Random game outcomes cannot be predicted.'}};let lang='UZ';function translate(v){lang=v;document.documentElement.lang=v.toLowerCase();help.textContent='🎧 '+labels[v].help;closeButton().textContent=labels[v].close}function closeButton(){return document.getElementById('close')}let animation;function support(){show("TELEGRAM",labels[lang].contact);document.getElementById("telegram").hidden=false;if(!animation&&window.lottie)animation=lottie.loadAnimation({container:document.getElementById("telegramAnim"),renderer:"svg",loop:true,autoplay:true,path:"https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/telegram-modal.json"});}function show(t,m){if(demoAnimation){demoAnimation.destroy();demoAnimation=null;}document.getElementById("demoAnim").style.display="none";document.getElementById("telegram").hidden=true;heading.textContent=t;message.textContent=m;modal.showModal()}function game(n){show(n,labels[lang].game);playDemo("work")}let demoAnimation;const base="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/";function loadAnim(id,name,loop=true){if(!window.lottie)return;return lottie.loadAnimation({container:document.getElementById(id),renderer:"svg",loop,autoplay:true,path:base+name+".json"});}function playDemo(name){const el=document.getElementById("demoAnim");el.style.display="block";demoAnimation=loadAnim("demoAnim",name);}loadAnim("snow","snow");loadAnim("settingsAnim","android-part");loadAnim("statusAnim","green-pulse-dot");loadAnim("infoAnim","info");</script></html>
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAVAS HACK</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#0B1426,#000000 65%);color:#eef6ff;font:16px system-ui;min-height:100vh}main{max-width:440px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center}button,select{font:inherit;color:inherit;background:#14243b;border:1px solid #285779;border-radius:12px;padding:12px;cursor:pointer}h1{text-align:center;color:#99FF00;letter-spacing:3px;margin:48px 0 0}p{text-align:center;color:#a8bbd1}.games{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}.game{min-height:140px;background:linear-gradient(145deg,#172e49,#0B1426);display:grid;place-content:center;gap:10px;text-align:center}.game{padding:0 0 12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;font-weight:750;box-shadow:0 8px 24px #0005}.game img{width:100%;height:125px;object-fit:cover;display:block;border-bottom:1px solid #285779}.game:hover{border-color:#99FF00}.primary{background:#99FF00;color:#07111f;font-weight:800;width:100%}dialog{background:#0B1426;color:white;border:1px solid #99FF00;border-radius:20px;max-width:90%;width:360px;padding:24px}dialog::backdrop{background:#000b}small{color:#a8bbd1}.game{border-radius:24px 7px 24px 7px}.primary{border-radius:6px 20px 6px 20px}body{isolation:isolate}header button{padding:5px}  .game-wrap{
+    width:100%;
+    min-height:100vh;
+    min-height:100dvh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:86px 18px 24px;
+  }
+
+  .game-wrap .game{
+    position:relative;
+    width:100%;
+    max-width:380px;
+    min-height:620px;
+    background:#0B1426;
+    border:1px solid var(--line);
+    border-radius:30px;
+    box-shadow:0 30px 80px rgba(0,0,0,.48),0 0 45px rgba(24,119,255,.14),inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    padding:20px 18px 24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .top-actions{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+  }
+
+  .mini-btn{
+    width:92px;
+    padding:12px 12px;
+    border:none;
+    border-radius:20px;
+    background:#99FF00;
+    color:#07111f;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:0 8px 22px rgba(153,255,0,.16);
+  }
+
+  .game-title{
+    margin-top:8px;
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:.4px;
+    text-align:center;
+  }
+
+  .game-title-logo-wrap{
+    width:100%;
+    min-height:68px;
+    margin-top:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .game-title-logo{
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:88%;
+    max-height:68px;
+    object-fit:contain;
+    filter:drop-shadow(0 0 10px rgba(51,214,255,.12));
+  }
+
+  .game-title-logo-kamikaze{max-width:82%;max-height:64px;filter:drop-shadow(0 0 12px rgba(255,48,48,.2))}
+  .game-title-logo-thimbles{max-width:84%;max-height:68px}
+
+  .game-badge{
+    width:76px;
+    height:76px;
+    margin:8px auto 0;
+    display:grid;
+    place-items:center;
+    border-radius:22px;
+    font-size:42px;
+    background:rgba(4,13,27,.58);
+    border:1px solid rgba(85,176,255,.34);
+    box-shadow:inset 0 0 24px rgba(51,214,255,.09),0 12px 30px rgba(0,0,0,.3);
+  }
+
+  .apple-game,
+  .kamikaze-game,
+  .swamp-game,
+  .thimbles-game{
+    background:#0B1426;
+  }
+
+  .result-track{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+    margin:20px 0 4px;
+  }
+
+  .track-cell{
+    height:52px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    font-size:24px;
+    background:rgba(4,13,27,.72);
+    border:1px solid rgba(85,176,255,.24);
+    opacity:.62;
+    transition:.15s ease;
+  }
+
+  .track-cell img{
+    width:42px;
+    height:42px;
+    display:block;
+    object-fit:contain;
+    border:none;
+    background:transparent;
+  }
+
+  .track-cell.selected{
+    opacity:1;
+    transform:translateY(-5px) scale(1.05);
+    border-color:#8ddfff;
+    background:linear-gradient(145deg,#33d6ff,#625bff);
+    box-shadow:0 0 22px rgba(51,214,255,.48);
+  }
+
+  .swamp-game .track-cell.selected{
+    border-color:#68ff9b;
+    background:linear-gradient(145deg,#1bbd65,#08743c);
+    box-shadow:0 0 22px rgba(48,255,135,.38);
+  }
+
+  .apple-game .track-cell{
+    height:auto;
+    aspect-ratio:1;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    opacity:.72;
+  }
+
+  .apple-game .track-cell img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    filter:drop-shadow(0 7px 9px rgba(0,0,0,.38));
+  }
+
+  .apple-game .track-cell.selected{
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    box-shadow:none;
+    filter:drop-shadow(0 0 12px rgba(68,255,110,.95));
+  }
+
+  .kamikaze-game .track-cell{
+    height:auto;
+    aspect-ratio:1;
+    border:0;
+    border-radius:16px;
+    background:url('https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/kamikaze-water-tile.webp') center/100% 100% no-repeat;
+    color:#ffffff;
+    font-size:25px;
+    font-weight:900;
+    opacity:.72;
+    text-shadow:0 2px 5px rgba(0,48,92,.9);
+    box-shadow:none;
+  }
+
+  .kamikaze-game .track-cell.selected{
+    border:0;
+    background:url('https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/kamikaze-water-tile.webp') center/100% 100% no-repeat;
+    box-shadow:none;
+    filter:drop-shadow(0 0 13px rgba(74,216,255,.98));
+  }
+
+  .swamp-game .track-cell{
+    height:auto;
+    aspect-ratio:1;
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    opacity:.72;
+    box-shadow:none;
+  }
+
+  .swamp-game .track-cell img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    filter:drop-shadow(0 7px 9px rgba(0,0,0,.38));
+  }
+
+  .swamp-game .track-cell.selected{
+    border:0;
+    border-radius:50%;
+    background:transparent;
+    box-shadow:none;
+    filter:drop-shadow(0 0 12px rgba(68,255,110,.95));
+  }
+
+  .scan-label{
+    color:#8ddfff;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:2px;
+  }
+
+  .num-zone{
+    flex:1;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    gap:16px;
+    padding-top:10px;
+    padding-bottom:10px;
+    position:relative;
+    top:-26px;
+  }
+
+  .num{
+    font-size:128px;
+    line-height:1;
+    font-weight:900;
+    color:#ffffff;
+    text-shadow:0 0 18px rgba(51,214,255,.38),0 0 55px rgba(98,91,255,.3);
+    min-height:128px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .num-display{min-height:128px;display:flex;align-items:center;justify-content:center}
+
+  .tip{
+    min-height:28px;
+    font-size:22px;
+    font-weight:800;
+    color:#dfe9f7;
+  }
+
+  .hint{
+    color:var(--muted);
+    font-size:14px;
+    margin-top:-4px;
+  }
+
+  .bottom{
+    width:100%;
+    margin-top:auto;
+  }
+
+  .cups{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:10px;
+    margin-bottom:14px;
+  }
+
+  .cup{
+    position:relative;
+    width:88px;
+    height:88px;
+    border:0;
+    background:transparent;
+    display:grid;
+    place-items:center;
+    transition:all .18s ease;
+  }
+
+  .cup img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    filter:drop-shadow(0 12px 12px rgba(0,0,0,.38));
+    pointer-events:none;
+  }
+
+  .cup span{
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    padding-top:8px;
+    color:#3c1700;
+    font-size:27px;
+    font-weight:900;
+    text-shadow:0 1px 1px rgba(255,246,171,.9);
+    pointer-events:none;
+  }
+
+  .cup.active{
+    outline:none;
+    transform:translateY(-8px) scale(1.08);
+    box-shadow:none;
+    filter:drop-shadow(0 0 13px rgba(66,255,123,.95));
+  }
+
+:root{--line:rgba(72,153,255,.28);--muted:#b7c7de}.game-wrap{padding:20px 12px}.game-wrap .game{border-radius:30px;min-height: min(620px,85vh);padding:20px 18px 24px;justify-content:initial;overflow:visible}.game-wrap .btn{width:100%;background:#99FF00;color:#07111f;font-weight:800;border:0;border-radius:20px}.game-wrap .num-zone{top:0}.game-wrap .track-cell img,.game-wrap .cup img{border:0}.game-wrap .game-title-logo{width:auto;height:auto;max-height:68px;object-fit:contain;border:0}</style><div id="snow" style="position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:-1"></div><main><header><button onclick="show('Sozlamalar',labels[lang].settings)"><span id="settingsAnim" style="display:block;width:34px;height:34px">⚙</span></button><small><span id="statusAnim" style="display:inline-block;width:32px;height:32px;vertical-align:middle"></span> OFFLINE</small><select id="language" onchange="translate(this.value)"><option>UZ</option><option>RU</option><option>EN</option></select></header><h1>SAVAS HACK</h1><p>GAME ANALYZER · V2</p><div style="display:flex;justify-content:center;gap:20px"><button onclick="show('INFO',labels[lang].game)" style="padding:4px"><span id="infoAnim" style="display:block;width:36px;height:36px"></span></button><button onclick="show('NEWS',labels[lang].contact);playDemo('christmas-news')" style="padding:4px">✉</button></div><div class="games"><button class="game" onclick="game('Apple')"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/apple.webp" alt="" loading="eager">Apple</button><button class="game" onclick="game('Thimbles')"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/thimbles.webp" alt="" loading="eager">Thimbles</button><button class="game" onclick="game('Kamikaze')"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/kamikaze.webp" alt="" loading="eager">Kamikaze</button><button class="game" onclick="game('Swamp Land')"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/swamp.webp" alt="" loading="eager">Swamp Land</button></div><button id="help" class="primary" onclick="support()">🎧 YORDAM</button></main><div id="appleScreen" class="game-wrap">
+  <div class="game apple-game">
+    <div class="top-actions">
+      <button class="mini-btn" onclick="goBack()" data-i18n="back">Orqaga</button>
+      <button class="mini-btn" onclick="resetNum('appleNum','appleTip','appleTrack')" data-i18n="restart">Restart</button>
+    </div>
+    <div class="game-title">APPLE</div>
+    <div class="num-zone">
+      <div class="num-display"><div id="appleNum" class="num">0</div></div>
+      <div id="appleTrack" class="result-track">
+        <div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/apple-medallion.webp" alt="Olma"></div><div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/apple-medallion.webp" alt="Olma"></div><div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/apple-medallion.webp" alt="Olma"></div><div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/apple-medallion.webp" alt="Olma"></div><div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/apple-medallion.webp" alt="Olma"></div>
+      </div>
+      <div id="appleTip" class="tip" data-result-type="row" data-result-value="0" data-state="ready">Demo — haqiqiy natijani bashorat qilmaydi</div>
+      <div class="hint" data-i18n="rangeFive">1 dan 5 gacha</div>
+    </div>
+    <div class="bottom">
+      <button class="btn" onclick="spinNum('appleNum','appleTip',5,'appleTrack')" data-i18n="scan">SCAN</button>
+    </div>
+  </div>
+</div>
+
+<!-- KAMIKAZE -->
+<div id="kamikazeScreen" class="game-wrap">
+  <div class="game kamikaze-game">
+    <div class="top-actions">
+      <button class="mini-btn" onclick="goBack()" data-i18n="back">Orqaga</button>
+      <button class="mini-btn" onclick="resetNum('kamikazeNum','kamikazeTip','kamikazeTrack')" data-i18n="restart">Restart</button>
+    </div>
+    <div class="game-title game-title-logo-wrap"><img class="game-title-logo game-title-logo-kamikaze" src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/kamikaze-title.png?v=1" alt="Kamikaze"></div>
+    <div class="num-zone">
+      <div class="num-display"><div id="kamikazeNum" class="num">0</div></div>
+      <div id="kamikazeTrack" class="result-track">
+        <div class="track-cell">1</div><div class="track-cell">2</div><div class="track-cell">3</div><div class="track-cell">4</div><div class="track-cell">5</div>
+      </div>
+      <div id="kamikazeTip" class="tip" data-result-type="row" data-result-value="0" data-state="ready">Demo — haqiqiy natijani bashorat qilmaydi</div>
+      <div class="hint" data-i18n="rangeFive">1 dan 5 gacha</div>
+    </div>
+    <div class="bottom">
+      <button class="btn" onclick="spinNum('kamikazeNum','kamikazeTip',5,'kamikazeTrack')" data-i18n="scan">SCAN</button>
+    </div>
+  </div>
+</div>
+
+<!-- SWAMP -->
+<div id="swampScreen" class="game-wrap">
+  <div class="game swamp-game">
+    <div class="top-actions">
+      <button class="mini-btn" onclick="goBack()" data-i18n="back">Orqaga</button>
+      <button class="mini-btn" onclick="resetNum('swampNum','swampTip','swampTrack')" data-i18n="restart">Restart</button>
+    </div>
+    <div class="game-title">SWAMP LAND</div>
+    <div class="num-zone">
+      <div class="num-display"><div id="swampNum" class="num">0</div></div>
+      <div id="swampTrack" class="result-track">
+        <div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/lily-pad.webp" alt="Barg"></div><div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/lily-pad.webp" alt="Barg"></div><div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/lily-pad.webp" alt="Barg"></div><div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/lily-pad.webp" alt="Barg"></div><div class="track-cell"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/lily-pad.webp" alt="Barg"></div>
+      </div>
+      <div id="swampTip" class="tip" data-result-type="row" data-result-value="0" data-state="ready">Demo — haqiqiy natijani bashorat qilmaydi</div>
+      <div class="hint" data-i18n="rangeFive">1 dan 5 gacha</div>
+    </div>
+    <div class="bottom">
+      <button class="btn" onclick="spinNum('swampNum','swampTip',5,'swampTrack')" data-i18n="scan">SCAN</button>
+    </div>
+  </div>
+</div>
+
+<!-- THIMBLES -->
+<div id="thimblesScreen" class="game-wrap">
+  <div class="game thimbles-game">
+    <div class="top-actions">
+      <button class="mini-btn" onclick="goBack()" data-i18n="back">Orqaga</button>
+      <button class="mini-btn" onclick="resetThimbles()" data-i18n="restart">Restart</button>
+    </div>
+    <div class="game-title game-title-logo-wrap"><img class="game-title-logo game-title-logo-thimbles" src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/thimbles-title.png?v=1" alt="Thimbles"></div>
+    <div class="num-zone">
+      <div class="cups">
+        <div id="cup1" class="cup"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/thimble-cup.webp" alt="1-stakan"><span>1</span></div>
+        <div id="cup2" class="cup"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/thimble-cup.webp" alt="2-stakan"><span>2</span></div>
+        <div id="cup3" class="cup"><img src="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/thimble-cup.webp" alt="3-stakan"><span>3</span></div>
+      </div>
+      <div id="thimblesTip" class="tip" data-result-type="option" data-result-value="0" data-state="ready">Demo — haqiqiy natijani bashorat qilmaydi</div>
+      <div class="hint" data-i18n="rangeThree">1 dan 3 gacha</div>
+    </div>
+    <div class="bottom">
+      <button class="btn" onclick="spinThimbles()" data-i18n="scan">SCAN</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="modal"><h2 id="heading"></h2><p id="message"></p><div id="demoAnim" style="height:120px;display:none"></div><div id="telegram" hidden><div id="telegramAnim" style="height:110px"></div><a class="primary" style="display:block;padding:12px;text-align:center;border-radius:12px;margin:8px 0;text-decoration:none" href="https://t.me/+dNldaicx7Z1lNDhh" target="_blank" rel="noopener">Telegram</a><a class="primary" style="display:block;padding:12px;text-align:center;border-radius:12px;margin:8px 0;text-decoration:none" href="https://t.me/Savasuz" target="_blank" rel="noopener">Admin · @Savasuz</a></div><button class="primary" id="close" onclick="modal.close()">Yopish</button></dialog><script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script><script>const labels={UZ:{help:'YORDAM',close:'Yopish',settings:'Tilni yuqoridagi menyudan tanlang.',contact:'Telegram orqali bog‘laning.',game:'Bu bo‘lim hozircha demo. Tasodifiy o‘yin natijalarini oldindan aniqlab bo‘lmaydi.'},RU:{help:'ПОМОЩЬ',close:'Закрыть',settings:'Выберите язык в верхнем меню.',contact:'Свяжитесь через Telegram.',game:'Демонстрационный раздел. Случайные результаты нельзя предсказать.'},EN:{help:'SUPPORT',close:'Close',settings:'Choose a language in the top menu.',contact:'Contact us on Telegram.',game:'Demo section. Random game outcomes cannot be predicted.'}};let lang='UZ';function translate(v){lang=v;document.documentElement.lang=v.toLowerCase();help.textContent='🎧 '+labels[v].help;closeButton().textContent=labels[v].close}function closeButton(){return document.getElementById('close')}let animation;function support(){show("TELEGRAM",labels[lang].contact);document.getElementById("telegram").hidden=false;if(!animation&&window.lottie)animation=lottie.loadAnimation({container:document.getElementById("telegramAnim"),renderer:"svg",loop:true,autoplay:true,path:"https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/telegram-modal.json"});}function show(t,m){if(demoAnimation){demoAnimation.destroy();demoAnimation=null;}document.getElementById("demoAnim").style.display="none";document.getElementById("telegram").hidden=true;heading.textContent=t;message.textContent=m;modal.showModal()}function game(n){document.querySelector("main").style.display="none";const key={"Apple":"apple","Thimbles":"thimbles","Kamikaze":"kamikaze","Swamp Land":"swamp"}[n];document.getElementById(key+"Screen").style.display="flex";}function goBack(){document.querySelectorAll(".game-wrap").forEach(e=>e.style.display="none");document.querySelector("main").style.display="";}function resetNum(n,t,tr){document.getElementById(n).textContent="0";document.getElementById(t).textContent=labels[lang].game;document.querySelectorAll("#"+tr+" .track-cell").forEach(e=>e.classList.remove("selected"));}function spinNum(n,t,max,tr){resetNum(n,t,tr);const v=1+Math.floor(Math.random()*max);document.getElementById(n).textContent=v;document.querySelectorAll("#"+tr+" .track-cell")[v-1].classList.add("selected");document.getElementById(t).textContent="DEMO · "+v+" · "+labels[lang].game;}function resetThimbles(){document.querySelectorAll(".cup").forEach(e=>e.classList.remove("active"));document.getElementById("thimblesTip").textContent=labels[lang].game;}function spinThimbles(){resetThimbles();const v=1+Math.floor(Math.random()*3);document.getElementById("cup"+v).classList.add("active");document.getElementById("thimblesTip").textContent="DEMO · "+v+" · "+labels[lang].game;}let demoAnimation;const base="https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/";function loadAnim(id,name,loop=true){if(!window.lottie)return;return lottie.loadAnimation({container:document.getElementById(id),renderer:"svg",loop,autoplay:true,path:base+name+".json"});}function playDemo(name){const el=document.getElementById("demoAnim");el.style.display="block";demoAnimation=loadAnim("demoAnim",name);}loadAnim("snow","snow");loadAnim("settingsAnim","android-part");loadAnim("statusAnim","green-pulse-dot");loadAnim("infoAnim","info");</script></html>
