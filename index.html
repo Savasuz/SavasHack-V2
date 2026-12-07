@@ -1622,7 +1622,7 @@
       renderer: "svg",
       loop: false,
       autoplay: false,
-      path: "https://raw.githubusercontent.com/Savasuz/SavasHack/main/assets/go-online.json?v=092237"
+      path: "assets/toggle-switch.json?v=1"
     });
     statusAnimation.addEventListener("DOMLoaded",()=>{
       statusAnimation.goToAndStop(0,true);
@@ -1669,7 +1669,7 @@
   function updateStatus(){
     statusEl.setAttribute("aria-label",active ? t("online") : t("offline"));
     if(!statusAnimation || lastStatusState === active) return;
-    if(active) statusAnimation.playSegments([0,54],true);
+    if(active) statusAnimation.playSegments([0,40],true);
     else statusAnimation.goToAndStop(0,true);
     lastStatusState = active;
   }
