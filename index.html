@@ -91,7 +91,7 @@
   .settings-animation:empty{display:none}
   .settings.animation-ready .settings-icon{visibility:hidden}
 
-  #gradientLoader{position:fixed;top:calc(65px + var(--safe-top));left:50%;transform:translateX(-50%);width:48px;height:48px;z-index:29;pointer-events:none;background:transparent;}
+  #gradientLoader{position:fixed;top:calc(78px + var(--safe-top));left:50%;transform:translateX(-50%);width:64px;height:64px;visibility:hidden;z-index:29;pointer-events:none;background:transparent;}
   #status{
     position:fixed;
     top:calc(8px + var(--safe-top));
@@ -1419,9 +1419,11 @@
     resumeSceneEffects();
   }
 
+  let gradientLoader = null;
   if(window.lottie && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    const gradientLoader = lottie.loadAnimation({container:document.getElementById("gradientLoader"),renderer:"svg",loop:true,autoplay:true,path:"assets/gradient-loader-02.json"});
-    document.addEventListener("visibilitychange",()=>{if(document.hidden)gradientLoader.pause();else gradientLoader.play();});
+    gradientLoader = lottie.loadAnimation({container:document.getElementById("gradientLoader"),renderer:"svg",loop:true,autoplay:false,path:"assets/gradient-loader-02.json"});
+    document.addEventListener("visibilitychange",syncGradientLoader);
+    gradientLoader.addEventListener("DOMLoaded",syncGradientLoader);
   }
   const statusEl = document.getElementById("status");
   const BETWINNER_ID_KEY = "savasV2BetwinnerId";
@@ -1480,7 +1482,13 @@
     betwinnerIdInput.value = betwinnerIdInput.value.replace(/\D/g,"").slice(0,10);
   });
 
+  function syncGradientLoader(){
+    const el=document.getElementById("gradientLoader");
+    el.style.visibility=active && gradientLoader ? "visible" : "hidden";
+    if(gradientLoader){if(active && !document.hidden)gradientLoader.play();else gradientLoader.pause();}
+  }
   function updateStatus(){
+    syncGradientLoader();
     statusEl.setAttribute("aria-label",active ? t("online") : t("offline"));
     if(!statusAnimation || lastStatusState === active) return;
     if(active) statusAnimation.playSegments([0,40],true);
